@@ -1,0 +1,14 @@
+/* CP08.40: navigation only; existing component styles remain unchanged. */
+.pae06-unified-nav { box-sizing:border-box; min-width:0; width:100%; font:inherit; }
+.pae06-unified-nav .pae06-nav-links { display:grid; gap:6px; }
+.pae06-unified-nav .pae06-nav-link { box-sizing:border-box; display:flex; align-items:center; justify-content:flex-start; min-height:44px; padding:9px 12px; border:1px solid #d5e1e8; border-radius:9px; background:#fff; color:#17394d; font-size:14px; font-weight:650; line-height:1.3; text-decoration:none; overflow-wrap:anywhere; }
+.pae06-unified-nav .pae06-nav-link[aria-current="page"] { background:#e0edf4; color:#143b59; border-color:#739fb9; box-shadow:inset 3px 0 #205a80; font-weight:750; }
+.pae06-unified-nav .pae06-nav-link:focus-visible { outline:3px solid #d19a42; outline-offset:2px; }
+.pae06-unified-nav .pae06-nav-note { margin:8px 0 0; font-size:11px; line-height:1.4; color:inherit; }
+.pae06-nav-top { padding:12px; margin:0 0 16px; background:#f7fafc; border:1px solid #d5e1e8; border-radius:14px; color:#26455c; }
+.pae06-nav-top .pae06-nav-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); }
+.pae06-nav-side { margin:6px 0 8px; }
+.pae06-nav-side .pae06-nav-links { grid-template-columns:1fr; }
+.pae06-nav-unavailable { font-size:12px; line-height:1.4; opacity:.85; }
+@media(max-width:1040px) { .pae06-nav-side .pae06-nav-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); } .pae06-nav-side { flex:1 1 100%; } }
+@media(max-width:620px) { .pae06-unified-nav .pae06-nav-links { grid-template-columns:repeat(2,minmax(0,1fr)); } .pae06-unified-nav .pae06-nav-link { font-size:13px; padding:8px; } }

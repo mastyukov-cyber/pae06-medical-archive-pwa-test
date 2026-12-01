@@ -1,0 +1,10 @@
+/* CP08.46: local search panel, existing module styles untouched. */
+.pae06-search-panel {margin:16px 0;padding:16px;border:1px solid #d5e1e8;border-radius:14px;background:#f7fafc;color:#17394d;scroll-margin-top:12px;}
+.pae06-search-panel h2 {margin:0 0 8px;font-size:1.3rem;}
+.pae06-search-controls {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;align-items:end;}
+.pae06-search-controls label {display:grid;gap:4px;min-width:0;font-size:14px;}
+.pae06-search-controls input,.pae06-search-controls select {box-sizing:border-box;width:100%;min-height:44px;border:1px solid #b9ccd8;border-radius:8px;background:#fff;color:#17394d;padding:8px;font:inherit;}
+.pae06-search-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;}
+.pae06-search-results article {background:white;border:1px solid #d5e1e8;border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere;}
+.pae06-search-results h3 {margin:5px 0;font-size:1rem;}.pae06-search-results p {font-size:13px;margin:6px 0;}.pae06-search-results a {display:inline-block;padding:8px 0;color:#205a80;font-weight:650;}
+@media(max-width:620px){.pae06-search-controls{grid-template-columns:1fr;}}

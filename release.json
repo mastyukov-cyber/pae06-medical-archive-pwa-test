@@ -1,8 +1,8 @@
 {
   "app": "PAE-06 Medical Archive PWA",
   "channel": "TEST",
-  "version": "v0.8.25-test.1",
-  "checkpoint": "CP08.27",
-  "buildId": "20261123-01",
+  "version": "v0.10.9-test.1",
+  "checkpoint": "CP08.53",
+  "buildId": "20261125-11",
   "syntheticOnly": true
 }

@@ -1,0 +1,11 @@
+// CP08.32-R1: immutable, invented navigation-only data. No Mac or database access.
+const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(freeze);Object.freeze(o)}return o};
+export const fixture=freeze({schema:'pae06.synthetic.timeline.v1',channel:'TEST',syntheticOnly:true,readOnly:true,patientBinding:'UNVERIFIED',clinicalAuthority:false,
+ conditions:[{id:'demo-condition-1',title:'Учебное состояние A',status:'Учебное наблюдение',sourceEventId:'demo-event-1'}],
+ documents:[{id:'qa-a',title:'QA-A · Учебный документ',documentDate:null,pageCount:1},{id:'qa-b',title:'QA-B · Двухстраничный документ',documentDate:null,pageCount:2}],
+ events:[
+ {id:'demo-event-1',kind:'visit',title:'Учебный контрольный визит',eventDate:'2026-10-12',studyDate:null,importDate:null,conditionId:'demo-condition-1',episodeId:'demo-episode-1',status:'reviewed-example',place:'Учебное учреждение A',doctor:'Учебный специалист A',patientText:'Пример карточки визита. Связанные материалы открываются отдельно.',doctorText:'Учебный пример структурированного визита. Клиническое заключение отсутствует.',documentLinks:[{documentId:'qa-a',page:1},{documentId:'qa-b',page:2}]},
+ {id:'demo-event-2',kind:'study',title:'Учебное обследование',eventDate:'2026-09-20',studyDate:'2026-09-20',importDate:null,conditionId:'demo-condition-1',episodeId:'demo-episode-1',status:'preliminary-example',place:'Учебное учреждение A',doctor:null,patientText:'Пример предварительной записи об обследовании.',doctorText:'Предварительная учебная запись; результаты не подтверждены.',documentLinks:[]},
+ {id:'demo-event-3',kind:'hospital',title:'Учебная госпитализация',eventDate:'2025-11-03',studyDate:null,importDate:null,conditionId:null,episodeId:'demo-episode-2',status:'patient-report-example',place:'Учебное учреждение B',doctor:null,patientText:'Пример события со слов пациента. Связь с операцией не установлена.',doctorText:'Учебное сообщение пациента; медицинское подтверждение отсутствует.',documentLinks:[]},
+ {id:'demo-event-4',kind:'visit',title:'Учебное событие без даты',eventDate:null,studyDate:null,importDate:null,conditionId:null,episodeId:null,status:'ocr-unreviewed-example',place:null,doctor:null,patientText:'Непроверенный учебный OCR. Не является установленным медицинским событием.',doctorText:'Не включать в медицинское резюме.',documentLinks:[]}
+ ]});

@@ -2,6 +2,7 @@
  * No UI integration. No production/clinical use. No automatic import/overwrite/delete.
  * Formats pinned to exact published PAE-06 CP08.14 JSON export.
  */
+import {parseStrictJson} from './backup-crypto.mjs';
 const FORMAT = 'PAE06-CP082-SYNTHETIC-EXPORT-ONLY';
 const DB_NAME = 'pae06_cp082_synthetic_only';
 const FIXTURES = Object.freeze({
@@ -46,7 +47,7 @@ function decodeBase64(value){
 }
 export async function parseBackup(text){
   if(typeof text!=='string'||new TextEncoder().encode(text).byteLength>MAX_JSON_BYTES)refuse('BACKUP_SIZE_INVALID');
-  let obj;try{obj=JSON.parse(text);}catch{refuse('JSON_INVALID');}
+  let obj;try{obj=parseStrictJson(text,MAX_JSON_BYTES);}catch(e){refuse(e.message==='JSON_DUPLICATE_KEY'?'JSON_DUPLICATE_KEY':'JSON_INVALID');}
   if(!exact(obj,['format','version','clinicalAuthority','docs']))refuse('BACKUP_SCHEMA_INVALID');
   if(obj.format!==FORMAT||obj.version!==1||obj.clinicalAuthority!==false)refuse('BACKUP_AUTHORITY_INVALID');
   if(!Array.isArray(obj.docs)||obj.docs.length>2)refuse('DOCUMENT_COUNT_INVALID');
@@ -117,6 +118,16 @@ export async function previewRestore(backupText,db){
   const known=new Map(current.map(r=>[r.id,r]));
   const additions=docs.filter(d=>!known.has(d.id));
   return {acceptedDocs:docs.length,alreadyPresent:docs.length-additions.length,wouldAdd:additions.map(x=>x.id),wouldOverwrite:0,wouldDelete:0,previewToken:await previewSeal(backupText,docs,current)};
+}
+// Read-only checkpoint: bind the exact validated snapshot to the existing preview seal.
+export async function prepareRestoreCheckpoint(backupText,db,previewToken){
+  checkDb(db);
+  if(typeof previewToken!=='string'||!/^[a-f0-9]{64}$/.test(previewToken))refuse('PREVIEW_REQUIRED');
+  const docs=await parseBackup(backupText),snapshot=await validateExisting(await readRows(db));
+  if(await previewSeal(backupText,docs,snapshot)!==previewToken)refuse('PREVIEW_STALE');
+  const rows=snapshot.map(r=>{const bytes=new Uint8Array(r.sourceBytes);let raw='';for(let i=0;i<bytes.length;i+=4096)raw+=String.fromCharCode(...bytes.subarray(i,i+4096));return {id:r.id,sha256:r.sha256,sourceEncoding:r.sourceEncoding,bytesBase64:btoa(raw),syntheticOnly:true}});
+  const text=JSON.stringify({format:FORMAT,version:1,clinicalAuthority:false,docs:rows});
+  await parseBackup(text);return text;
 }
 export async function commitSyntheticRestore(backupText,db,{sandboxPermission=false,confirmation='',previewToken=null}={}){
   // The calling context must separately assert an isolated synthetic QA environment.
